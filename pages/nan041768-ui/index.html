@@ -4,7 +4,7 @@
 <head>
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>내 플러스원 - 과몰입보드</title>
+   <title>내 플러스원 - 과몰입 보드</title>
    <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -24,14 +24,16 @@
    </header>
 
    <main class="container">
-
+      <p class="mention">"오늘, 당신을 과몰입하게 만든 영화의 키워드를 입력해 보세요."</p>
       <!-- 검색, 태그 영역 (메인 보드처럼 좌측 정렬) -->
+      
       <section class="controls">
          <form class="search-form" id="searchForm">
-            <input type="text" id="searchInput" placeholder="분위기 키워드 검색 후 Enter" autocomplete="off" />
+            <input type="text" id="searchInput" placeholder="키워드 검색 후 Enter" autocomplete="off" />
             <button type="submit" class="btn-outline">검색</button>
          </form>
 
+         <!--예시 키워드-->
          <div class="tag-list" id="tagList">
             <button type="button" class="tag-btn">#밤하늘</button>
             <button type="button" class="tag-btn">#우주</button>
@@ -39,10 +41,10 @@
          </div>
       </section>
 
-      <!-- 개수 표시, 찜 초기화 -->
+      <!-- 개수 표시, 찜 모두 지우기 -->
       <div class="status-bar">
          <p class="count-text" id="countText">이미지 3장, 찜 1장</p>
-         <button type="button" class="btn-outline" id="clearLikesBtn">찜 모두 지우기</button>
+         <button type="button" class="btn-clear" id="clearLikesBtn">찜 모두 지우기</button>
       </div>
 
 
@@ -63,7 +65,7 @@
 
          <!-- 찜(좋아요) 선택된 상태 예시: liked 클래스 추가 -->
          <article class="card liked"> <!-- 모든 카드 공통 기본 디자인 & 찜 상태 디자인 동시 적용 -->
-            <div class="card-thumb"> <!--사진&'원본보기' 배지를 감싸는 이미지 전용 박스-->
+            <div class="card-thumb"> <!--사진&'원본보기' 배지 감싸는 이미지 전용 박스-->
                <img src="https://via.placeholder.com/400x300" alt="우주 이미지" />
                <a href="이동링크" class="origin-badge" target="_blank">원본보기</a> <!--새 탭에서 열기 _blank-->
             </div>
@@ -89,8 +91,12 @@
       </section>
    </main>
 
+   <footer class="plus-footer">
+      <p>자료 출처: PIXABAY_API (제공: Pixabay)</p>
+   </footer>
+
    <script src="keys.js"></script>
    <script src="app.js"></script>
-</body>
 
+</body>
 </html>

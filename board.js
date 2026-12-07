@@ -1,25 +1,27 @@
-/* 페이지: 보드(index.html)   만든 사람: 민윤희 (nan041768-ui)
+/* 
+페이지: board (index.html)   만든 사람: 민윤희 (nan041768-ui)
 
-[맡은 기능] 필수
+[맡은 기능] - 필수 요소 -
   1. 실시간 목록
   2. 요청을 바꾸는 검색
   3. 정렬 2가지
   5. 찜과 찜 모두 지우기
   
   수업 밖 문법: 없음 (있으면 그 줄 위에 // 출처: 주석)
-  생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
+  생성형 AI 사용 기록: 없음 
+    - 있으면 README.md의 생성형 AI 사용 내역에 
+*/
 
 
-// ======데이터와 찜(#3 코드에서 바꿀 곳 1, 2)======
-// 바꿀 곳 1: data.js의 movies 대신 빈 배열로 시작(TMDB 응답으로 다시 채우니까 let)
+// =========데이터와 찜(#3 코드에서 바꿀 곳 1, 2)==========
+// 바꿀 곳 1: data.js의 movies 대신 '빈 배열'로 시작
+// (TMDB 응답으로 다시 채우니까 let 사용해서 배열 생성)
 let movies = [];
 
 // 바꿀 곳 2: "liked" 대신 common.js의 loadLiked, saveLiked(키 final-liked)
 const liked = loadLiked();
 
-
-
-// board.js : 상영 중 목록 불러오기(기본형)
+// board.js : 상영 중 목록 불러오기 (기본형)
 async function loadNowPlaying() {
   const board = document.getElementById("board");
   setState(board, "loading", "영화 목록을 불러오는 중입니다.");

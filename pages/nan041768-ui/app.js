@@ -53,17 +53,17 @@ function renderCards(images, keyword) {
 
       card.innerHTML = `
       <div class="card-thumb">
-        <img src="${item.webformatURL}" alt="${firstTag} 이미지" />
-        <a href="${item.pageURL}" class="origin-badge" target="_blank">원본보기</a>
+         <img src="${item.webformatURL}" alt="${firstTag} 이미지" />
+         <a href="${item.pageURL}" class="origin-badge" target="_blank">원본보기</a>
       </div>
       <div class="card-body">
-        <h2 class="card-keyword">${firstTag}</h2>
-        <p class="card-date">by ${item.user}</p>
-        <button type="button" class="like-btn" data-id="${item.id}">♥</button>
+         <h2 class="card-keyword">${firstTag}</h2>
+         <p class="card-date">by ${item.user}</p>
+         <button type="button" class="like-btn" data-id="${item.id}">♥</button>
       </div>
-    `;
+      `;
 
-      // 하트 버튼 클릭 시 찜 상태 토글
+      // 하트 버튼 클릭 -> 찜 상태
       const likeBtn = card.querySelector(".like-btn");
       likeBtn.addEventListener("click", () => {
          toggleLike(item.id, card);
@@ -97,13 +97,13 @@ function updateCount() {
    countText.textContent = `이미지 ${currentImages.length}장, 찜 ${currentLikedCount}장`;
 }
 
-// 7. 검색 폼 제출 이벤트
+// 7. 검색 폼 제출
 searchForm.addEventListener("submit", (e) => {
    e.preventDefault(); // 페이지 새로고침 방지
    fetchImages(searchInput.value);
 });
 
-// 8. 추천 태그(#밤하늘, #우주, #네온) 클릭 이벤트
+// 8. 추천 태그 (#밤하늘, #우주, #네온) 클릭
 tagList.addEventListener("click", (e) => {
    if (!e.target.classList.contains("tag-btn")) return;
 
@@ -112,7 +112,7 @@ tagList.addEventListener("click", (e) => {
    fetchImages(keyword);
 });
 
-// 9. 찜 모두 지우기 버튼 이벤트
+// 9. '찜 모두 지우기' 버튼 
 clearLikesBtn.addEventListener("click", () => {
    likedIds = [];
    localStorage.removeItem("plusone_likes");
@@ -123,5 +123,5 @@ clearLikesBtn.addEventListener("click", () => {
    updateCount();
 });
 
-// 10. 페이지 처음 열릴 때 기본 키워드로 실행
+// 10. 페이지 처음 열릴 때 '기본(예시) 키워드'로 실행
 fetchImages("밤하늘");

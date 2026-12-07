@@ -1,10 +1,10 @@
 /* 페이지: 박스오피스(boxoffice.html)   만든 사람: 민윤희(nan041768-ui )
   - 맡은 기능: 필수 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭
   - 수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
-  - 생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
-
-// boxoffice.js : KOBIS 에서 어제의 박스오피스 불러오기 
-// (board.js의 기본형과 같은 짜임)
+  - 생성형 AI 사용 기록: 없음 / _있으면 README.md의 생성형 AI 사용 내역에_ 
+*/
+// boxoffice.js : KOBIS 에서 '어제의 박스오피스' 불러오기 
+// (board.js 기본형이랑 같은 짜임)
 
 
 async function loadBoxOffice() {
@@ -70,27 +70,8 @@ function changeText(m) {
   return "-";
 }
 
-
-/* TMDB 영화 포스터 매칭(필수 6, 여러분이 만듭니다): 영화마다 4단계
-  1. 찾기: 영화명으로 TMDB를 검색합니다. fetchJSON(tmdbUrl("search/movie", { query: m.movieNm }))
-  2. 고르기: 응답 data.results의 첫 결과에서 poster_path를 꺼냅니다.
-  3. 확인: 개봉 연도가 같은지 봅니다(m.openDt.slice(0, 4)와 release_date.slice(0, 4)). 다르면 다음 결과를 보거나 포기합니다.
-  4. 넣기: 찾으면 그 영화의 .bo-poster 안을 <img class="poster" src="posterUrl(poster_path, "w342")">로 바꾸고,
-      못 찾으면(0건, poster_path가 null, 오류) 대체 표지를 그대로 둡니다.
-
-  <주의> 영화가 10편이라 TMDB 요청도 10번 
-    - for...of 안에서 한 편씩 await해도 됨.
-    (Promise.all로 한꺼번에 하는 방법은 수업 밖 문법이라 쓰면 출처 주석).
-    샘플 모드에서는 가상 영화라 포스터가 없어 모두 대체 표지로 남습니다(키를 넣으면 실제 포스터). */
-
-
-
-
-   // findPoster : 박스오피스 영화 한 편 -> TMDB 포스터 경로(못 찾으면 null)
-
 async function findPoster(m){
   try{
-
     // 1. 찾기: 영화명으로 TMDB 검색
     const data = await fetchJSON(tmdbUrl("search/movie", {query: m.movieNm}));
 
@@ -102,7 +83,8 @@ async function findPoster(m){
       }
     }
     return null;
-  }catch(err){
+  }
+  catch(err){
     return null;
   }
 }

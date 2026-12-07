@@ -25,10 +25,11 @@
   border-color: var(--accent);
 }
 
-.card h2 {
-  margin: 8px 10px 2px;
-  font-size: 1rem;
-  line-height: 1.35;
+.card h3 { /* 영화 제목 */
+  margin: 10px 10px 6px; /*위, 좌우, 아래*/
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111827;
 }
 
 .card .year {
@@ -53,19 +54,18 @@
 
 /* 기본 하트 버튼 */
 .card .like {
+  margin: 0 10px 10px;
   border: none;
   background: none;
   padding: 0;
   font-size: 1.2rem;
-  color: #adb5bd;
-  /* 찜 안 했을 때 회색 */
+  color: #adb5bd; /* 찜 안 했을 때 회색 */
   cursor: pointer;
 }
 
 /* 찜한 상태(.liked 클래스가 붙었을 때) */
 .card .like.liked {
-  color: #e03131;
-  /* 찜했을 때 빨간색 */
+  color: #e03131; /* 찜했을 때 빨간색 */
 }
 
 /* 평점 8.0 이상(.hot) 배지 강조 */
