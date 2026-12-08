@@ -18,12 +18,13 @@
 body {
    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
    background-color: #f6f7f9;
+   grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
    color: #444444;
    overflow-wrap: break-word;
 }
 
 main {
-   max-width: 1100px;
+   max-width: auto;
    margin: 0 auto;
    padding: 0 16px 32px;
 }
@@ -46,7 +47,7 @@ main {
 
 .logo {
    font-family: "Diphylleia", serif;
-   font-size: 1.3rem;
+   font-size: 1rem;
    font-weight: 900;
    color: #006249;
    text-decoration: none;
@@ -54,7 +55,7 @@ main {
 
 .nav {
    display: flex;
-   gap: 20px;
+   gap: 1rem;
 }
 
 .nav a {
@@ -62,7 +63,7 @@ main {
    color: #4b5563;
    font-size: 1rem;
    font-weight: 500;
-   border-bottom: 2px solid transparent;
+   border-bottom: 1px solid transparent;
 }
 
 .nav a:hover {
@@ -75,12 +76,12 @@ main {
    border-bottom-color: #a2a2a2;
 }
 
-/* 검색창 바로 위 */
+/* 검색창 바로 위 문구 */
 .mention {
    font-family: "Nanum Myeongjo", serif;
-   margin: 36px 0 20px;
+   margin: 36px 0 16px;
    font-weight: 700;
-   font-size: 1rem;
+   font-size: 0.72rem;
    color: #4fb59d;
 }
 
@@ -107,7 +108,7 @@ main {
 }
 
 .search-form input {
-   width: 370px;
+   width: auto;
    padding: 9px 25px;
    font-size: 0.85rem;
    background-color: #ffffff;
@@ -131,7 +132,7 @@ main {
    border-radius: 4px;
    cursor: pointer;
 }
-
+/* 검색버튼 마우스오버 */
 .btn-outline:hover {
    color: #000000;
    background-color: #f6f4f4;
@@ -147,7 +148,7 @@ main {
    자동으로 줄바꿈*/
 }
 
-/* #해시태그 버튼 -> 모양 설정 */
+/* #예시키워드 버튼 -> 모양 설정 */
 .tag-btn {
    padding: 5px 12px;
    /* 글자 주변 안쪽 여백 - 위아래=5, 좌우=19*/
@@ -159,11 +160,11 @@ main {
    border-radius: 14px;
    cursor: pointer;     /* 마우스 커서 -> 손가락 모양 */
 }
-
+/* #예시키워드 버튼 마우스오버 */
 .tag-btn:hover {
-   border-color: #b5b5b5;   /* 테두리 색 */
-   color: #000000;          /* 글자 색 */
-   background-color: #f6f4f4;
+   border-color: #a6b1a6;   /* 테두리 색 */
+   color: #213f25;          /* 글자 색 */
+   background-color: #f4faf4;
 }
 
 /* 상태 바 (개수표시(3장, 찜 1장) + 찜 모두 지우기) */
@@ -173,14 +174,13 @@ main {
    /*글자&버튼 세로 중앙선 맞춤*/
    gap: 19px;
    margin-top: 40px;
-   margin-bottom: 20px;
-   /*상태바 -> 아래 카드 사이 여백*/
+   margin-bottom: 20px;     /*상태바 & 아래 카드 사이 여백*/
 }
 
 /* "개수표시(3장, 찜 3장)" */
 .count-text {
    font-size: 0.9rem;
-   color: #4b5563;
+   color: #657b6b;
 }
 
 /* "찜 모두 지우기" 버튼 */
@@ -188,21 +188,22 @@ main {
    padding: 5px 13px;
    font-size: 0.75rem;
    color: #374151;
-   background-color: #ffffff;
-   border: 1.3px solid #9ca3af;
+   background-color: #f9fdf5;
+   border: 1.3px solid #657b6b;
    border-radius: 4px;
    cursor: pointer;
 }
-
+/* "찜 모두 지우기 버튼" 마우스오버 */
 .btn-clear:hover {
    background-color: #f6f4f4;
    border: 1.2px solid #000000;
    color: #000000;
 }
 
-
 /* 카드 그리드 */
 .card-grid {
+   grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+
    display: grid;
    /* 가로 한 줄에 같은 넓이 칸 4번 반복, 1fr은 비율 단위 */
    grid-template-columns: repeat(4, 1fr);
@@ -215,7 +216,7 @@ main {
    position: relative;
    background-color: #ffffff;
    border: 1px solid #d1d1d3;
-   border-radius: 8px;
+   border-radius: 6px;
 
    overflow: hidden;
    /*카드 안 이미지가 둥근 모서리 밖으로 삐져나오지 않게 잘라*/
@@ -284,7 +285,7 @@ main {
    flex: 1;
 }
 
-/* 키워드 볼드 */
+/* 키워드 드볼 */
 .card-keyword {
    font-size: 0.95rem;
    font-weight: 700;
@@ -346,18 +347,11 @@ main {
    }
 }
 
-@media (max-width: 480px) {
-   .card-grid {
-      grid-template-columns: 1fr;
-   }
-}
-
 
 .plus-footer {
    max-width: 1100px;
    margin: 0 auto;
    padding: 16px;
-   border-top: 1px solid var(--line);
    color: #9ca3af;
    font-size: 0.85rem;
 }
