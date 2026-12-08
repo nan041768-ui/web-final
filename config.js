@@ -7,7 +7,8 @@ const CONFIG = {
   PAGES: [
     {id: "nazign", name: "날씨네(Nal-cine)"},
     { id: "imzero281", name: "옷씨" },
-    { id: "030-4aud", name: "SNS 인증" }
+    { id: "030-4aud", name: "SNS 인증" },
+    { id: "ktw6678", name: "스파이더맨 시네마 보드" }
   ]
     // { id: "kim123", name: "원작 소설 찾기" }
 };
