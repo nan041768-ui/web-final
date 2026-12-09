@@ -23,7 +23,7 @@
 |---|---|---|---|---|
 | TMDB | | | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
 | KOBIS | 영화진흥위원회 | | KOBIS_KEY | 박스오피스 |
-| PIXABAY | Pixabay | https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${encodeURIComponent(query)}&image_type=photo&lang=ko&per_page=18 |  PIXABAY_KEY| 내 플러스원 페이지 |
+| PIXABAY | Pixabay | https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${encodeURIComponent(query)}&image_type=photo&lang=ko&per_page=18 |  PIXABAY_KEY | 내 플러스원 페이지 |
 
 ## 기능 확인표
 | 기능 | 상태(완성, 일부, 없음) | 시연 방법 |
@@ -56,7 +56,7 @@
 | ktw6678 | 스파이더맨 시네마 보드 | https://github.com/nan041768-ui/web-final/pull/5 |
 | imzero281 | 옷씨 | https://github.com/nan041768-ui/web-final/pull/4 |
 | 030-4aud | SNS 인증 | https://github.com/nan041768-ui/web-final/pull/3 |
-
+|  |  |  |
 
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄 :
@@ -64,5 +64,37 @@
 
 ## 생성형 AI 사용 내역 (없으면 "없음")
 
-(- 기록:  질문 답변 요약해서 작성서)
-- 날짜, 질문 요지, 답변 요약, 채택 여부, 관련 파일 :
+- ### 1. 영화 보드 정렬 오류 수정 (`sortBy` 함수 추가)
+  - 날짜: 2026-12-??
+  - 질문 요지: `board.js`의 `getView()`에서 정렬이 동작하지 않는 원인 파악 & 해결
+  - 답변 요약: `sortBy` 함수가 정의되어 있지 않아서 오류가 발생한 것임. `slice().sort()`로 원본 배열을 유지하면서 기준 키별 오름차순·내림차순 정렬을 하는 `sortBy` 함수 코드 제안
+  - 채택 여부: 채택
+  - 관련 파일: `board.js`
+
+- ### 2. 내 플러스원 페이지 공용 레이아웃과 `common.js` 연동
+  - 날짜: 2026-12-09
+  - 질문 요지: 처음에는 자체적으로 헤더/푸터와 단독 변수로 작성한 플러스원 페이지를 사이트 공용 규격(`common.js`, `common.css`)에 맞게 수정하고자 방법을 질문
+  - 답변 요약: `keys.js`를 `KEYS` 객체 형식으로 변경하고, `index.html`에 공용 헤더·푸터(`#site-header`, `#site-footer`)와 공용 스크립트를 연결하고, `app.js`에서 `getKey()`, `fetchJSON()`, `setState()`, `escapeHTML()`을 사용하도록 하라.
+  - 채택 여부: 채택
+  - 관련 파일: `pages/nan041768-ui/keys.js`, `pages/nan041768-ui/index.html`, `pages/nan041768-ui/app.js`
+
+- ### 3. 공용 CSS 연동 이후 플러스원 페이지 레이아웃 깨진 것들 복구
+  - 날짜: 2026-12-09
+  - 질문 요지: `common.css` 연동 이후에 내 플러스원 페이지 검색 영역, 카드 그리드 스타일 깨진 문제 해결
+  - 답변 요약: 공용 헤더/푸터와 충돌하는 전역 선택자(`*`, `body`, `main`)를 제거하고 `.container` 기준으로 검색 폼, 추천 태그, 상태 바, 4열 카드 그리드 CSS 다시 정리
+  - 채택 여부: 채택
+  - 관련 파일: `pages/nan041768-ui/style.css`
+
+- ### 4. HTML 마크업 오류 수정 & `board.js`·`boxoffice.js` 동작 점검 (전체적인 점검 & 오류 질문)
+  - 날짜: 2026-12-09
+  - 질문 요지: `about.html`·`index.html` 오류 수정, `board.js`·`boxoffice.js` 예외 처리 점검과 박스오피스 출력이 안 되는 문제 해결
+  - 답변 요약: `about.html`에서 깨진 Pixabay 링크, 닫히지 않은 `<li>` 태그, 플러스원 `localStorage` 고지 누락 수정, `index.html` 초기 텍스트 정리, `boxoffice.js`에서 `findPoster()` 예외 처리 보강, 문법 오류로 인해 박스오피스가 출력되지 않는 문제 해결
+  - 채택 여부: 채택
+  - 관련 파일: `about.html`, `index.html`, `board.js`, `boxoffice.js`
+
+- ### 5. 내 플러스원 `README.md` 초안 작성
+  - 날짜: 2026-12-09
+  - 질문 요지: 비어 있던 플러스원 폴더의 `README.md` 초안 작성
+  - 답변 요약: '과몰입 보드' 페이지 주요 기능 요약, Pixabay API 연동 & `localStorage` 찜 저장 구조 정리한 문서 초안
+  - 채택 여부: 채택
+  - 관련 파일: `pages/nan041768-ui/README.md`

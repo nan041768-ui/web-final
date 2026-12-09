@@ -13,77 +13,82 @@
   <header id="site-header"></header>
 
   <main>
-<h1>고지</h1>
+    <h1>고지</h1>
 
-<section>
-  <h2>출처와 라이선스</h2>
-  <ul>
-    <li>
-      <strong>TMDB (The Movie Database)</strong>: 이 사이트는 TMDB API를 사용하지만, TMDB의 보증이나 인증을 받지 않았습니다.
-      (<a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">https://www.themoviedb.org</a>)
-    </li>
-    <li>
-      <strong>KOBIS (영화진흥위원회 영화관입장권 통합전산망)</strong>: 일별 박스오피스 데이터를 제공합니다.
-      (<a href="https://www.kobis.or.kr" target="_blank" rel="noopener noreferrer">https://www.kobis.or.kr</a>)
-    </li>
-    <li>
-      <strong>내 플러스원 (PIXABAY_API)</strong>: Pixabay에서 제공하며, 비상업적 교육용 무료 이용에 따라 사용합니다.
-      (<a href="[https://pixabay.com/api/?key=KEY&q=검색어&image_type=photo&lang=ko]" target="_blank" rel="noopener noreferrer">[API 공식 주소]</a>)
-    </li>
-    <li>
-      <strong>이미지 출처</strong>: 영화 포스터는 TMDB 이미지 서버(<code>https://image.tmdb.org/t/p/</code>)에서 불러옵니다. 
-  </ul>
-</section>
+    <section>
+      <h2>출처와 라이선스</h2>
+      <ul>
+        <li>
+          <strong>TMDB (The Movie Database)</strong>: 이 사이트는 TMDB API를 사용하지만, TMDB의 보증이나 인증을 받지 않았습니다.
+          (<a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">https://www.themoviedb.org</a>)
+        </li>
+        <li>
+          <strong>KOBIS (영화진흥위원회 영화관입장권 통합전산망)</strong>: 일별 박스오피스 데이터를 제공합니다.
+          (<a href="https://www.kobis.or.kr" target="_blank" rel="noopener noreferrer">https://www.kobis.or.kr</a>)
+        </li>
+        <li>
+          <strong>내 플러스원 (Pixabay API)</strong>: Pixabay에서 제공하며, 비상업적 교육용 무료 이용에 따라 사용합니다.
+          (<a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener noreferrer">Pixabay API 공식 문서</a>)
+        </li>
+        <li>
+          <strong>이미지 출처</strong>: 영화 포스터는 TMDB 이미지 서버(<code>https://image.tmdb.org/t/p/</code>)에서, 플러스원 이미지는 Pixabay에서 불러옵니다.
+        </li>
+      </ul>
+    </section>
 
-<section>
-  <h2>키 관리 방법</h2>
-  <ul>
-    <li>
-      API 키는 <code>keys.js</code> 파일에 적어 저장소에 함께 올립니다(공개). 
-      브라우저에서 직접 호출하는 키는 어떤 방식을 쓰더라도 배포된 사이트에서 노출되기 때문입니다. 
-      플러스원 페이지의 키는 해당 폴더 안의 <code>keys.js</code>에 있습니다.
-    </li>
-    <li>
-      이러한 이유로 무료 교육용 키만 사용합니다. 
-      결제 정보가 연결된 키, 비밀번호, 개인 토큰 등은 절대 넣지 않으며, 
-      학기가 끝나면 키를 재발급하거나 폐기하는 것을 권장합니다.
-    </li>
-    <li>
-      실제 서비스 환경에서는 API 키를 브라우저에 보내지 않고, 
-      서버(백엔드/서버리스 함수)가 키를 보관한 채 대신 API를 호출하는 방식으로 관리합니다.
-    </li>
-  </ul>
-</section>
+    <section>
+      <h2>키 관리 방법</h2>
+      <ul>
+        <li>
+          API 키는 <code>keys.js</code> 파일에 적어 저장소에 함께 올립니다(공개).
+          브라우저에서 직접 호출하는 키는 어떤 방식을 쓰더라도 배포된 사이트에서 노출되기 때문입니다.
+          플러스원 페이지의 키는 해당 폴더 안의 <code>keys.js</code>에 있습니다.
+        </li>
+        <li>
+          이러한 이유로 무료 교육용 키만 사용합니다.
+          결제 정보가 연결된 키, 비밀번호, 개인 토큰 등은 절대 넣지 않으며,
+          학기가 끝나면 키를 재발급하거나 폐기하는 것을 권장합니다.
+        </li>
+        <li>
+          실제 서비스 환경에서는 API 키를 브라우저에 보내지 않고,
+          서버(백엔드/서버리스 함수)가 키를 보관한 채 대신 API를 호출하는 방식으로 관리합니다.
+        </li>
+      </ul>
+    </section>
 
-<section>
-  <h2>입력값의 행방</h2>
-  <ul>
-    <li>
-      <strong>영화 검색어</strong>: 사용자가 입력한 검색어는 TMDB API 요청 주소에 담겨 TMDB 서버로 전송되며, 이 사이트에는 별도로 저장되지 않습니다.
-    </li>
-    <li>
-      <strong>박스오피스</strong>: 별도의 사용자 입력값 없이 어제 날짜 정보만 KOBIS 서버로 전송하여 순위를 불러옵니다.
-    </li>
-    <li>
-      <strong>내 플러스원</strong>: 사용자가 입력한 검색어는 PIXABAY_KEY 서버로 전송되며, 이 사이트에는 저장되지 않습니다.
-    </li>
-    <li>
-      <strong>동료 페이지</strong>: 사용자가 입력한 검색어는 동료 페이지의 API 서버로 전송되며, 이 사이트에는 저장되지 않습니다.
-    </li>
-  </ul>
-</section>
+    <section>
+      <h2>입력값의 행방</h2>
+      <ul>
+        <li>
+          <strong>영화 검색어</strong>: 사용자가 입력한 검색어는 TMDB API 요청 주소에 담겨 TMDB 서버로 전송되며, 이 사이트에는 별도로 저장되지 않습니다.
+        </li>
+        <li>
+          <strong>박스오피스</strong>: 별도의 사용자 입력값 없이 어제 날짜 정보만 KOBIS 서버로 전송하여 순위를 불러옵니다.
+        </li>
+        <li>
+          <strong>내 플러스원</strong>: 사용자가 입력한 검색어는 Pixabay 서버로 전송되며, 이 사이트에는 저장되지 않습니다.
+        </li>
+        <li>
+          <strong>동료 페이지</strong>: 사용자가 입력한 검색어는 동료 페이지의 API 서버로 전송되며, 이 사이트에는 저장되지 않습니다.
+        </li>
+      </ul>
+    </section>
 
-<section>
-  <h2>저장값 지우는 법</h2>
-  <ul>
-    <li>
-      <strong>찜 목록</strong>: 찜한 영화 목록은 현재 사용 중인 브라우저의 <code>localStorage</code>(키 이름: <code>final-liked</code>)에만 저장됩니다. 페이지 내의 <strong>'찜 모두 지우기'</strong> 버튼을 누르면 즉시 삭제됩니다.
-    </li>
-    <li>
-      <strong>동료 페이지 저장값</strong>: 동료 페이지는 브라우저에 별도 데이터를 저장하지 않습니다.
-    </li>
-  </ul>
-</section>  </main>
+    <section>
+      <h2>저장값 지우는 법</h2>
+      <ul>
+        <li>
+          <strong>영화 보드 찜 목록</strong>: 찜한 영화 목록은 현재 사용 중인 브라우저의 <code>localStorage</code>(키 이름: <code>final-liked</code>)에만 저장됩니다. 보드 페이지의 <strong>'찜 모두 지우기'</strong> 버튼을 누르면 즉시 삭제됩니다.
+        </li>
+        <li>
+          <strong>내 플러스원 찜 목록</strong>: 찜한 이미지 목록은 브라우저의 <code>localStorage</code>(키 이름: <code>plusone_likes</code>)에만 저장됩니다. 내 플러스원 페이지의 <strong>'찜 모두 지우기'</strong> 버튼을 누르면 즉시 삭제됩니다.
+        </li>
+        <li>
+          <strong>동료 페이지 저장값</strong>: 동료 페이지는 브라우저에 별도 데이터를 저장하지 않습니다.
+        </li>
+      </ul>
+    </section>
+  </main>
 
   <!-- 공용 푸터: common.js가 채웁니다 -->
   <footer id="site-footer"></footer>

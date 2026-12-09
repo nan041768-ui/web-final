@@ -6,31 +6,37 @@ const countText = document.getElementById("countText");
 const clearLikesBtn = document.getElementById("clearLikesBtn");
 const cardGrid = document.getElementById("cardGrid");
 
-
 // 2. 상태 관리 (현재 화면의 이미지 목록 & 찜한 이미지 ID 저장)
 let currentImages = [];
 let likedIds = JSON.parse(localStorage.getItem("plusone_likes")) || [];
 
-
-// 3. Pixabay API로 이미지 불러오기
+// 3. Pixabay API로 이미지 불러오기 (common.js의 getKey, fetchJSON, setState 사용)
 async function fetchImages(keyword) {
    const query = keyword.trim();
    if (!query) return;
 
-   cardGrid.innerHTML = "<p>이미지를 불러오는 중...</p>";
+   const apiKey = getKey("PIXABAY_KEY");
+   if (!apiKey) {
+      cardGrid.innerHTML = "";
+      setState(cardGrid, "error", "keys.js에 PIXABAY_KEY가 없습니다.");
+      return;
+   }
 
-   const url = `https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${encodeURIComponent(query)}&image_type=photo&lang=ko&per_page=18`;
+   cardGrid.innerHTML = "";
+   setState(cardGrid, "loading", "이미지를 불러오는 중입니다.");
+
+   const url = `https://pixabay.com/api/?key=${encodeURIComponent(apiKey)}&q=${encodeURIComponent(query)}&image_type=photo&lang=ko&per_page=18`;
 
    try {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error("API 요청 실패");
-
-      const data = await response.json();
+      const data = await fetchJSON(url);
+      setState(cardGrid, "done", "");
       currentImages = data.hits || [];
       renderCards(currentImages, query);
    } catch (error) {
       console.error("에러 발생:", error);
-      cardGrid.innerHTML = "<p>이미지를 불러오지 못했습니다. API 키나 네트워크를 확인해 주세요.</p>";
+      currentImages = [];
+      updateCount();
+      setState(cardGrid, "error", "이미지를 불러오지 못했습니다(" + error.message + ")");
    }
 }
 
@@ -39,7 +45,7 @@ function renderCards(images, keyword) {
    cardGrid.innerHTML = "";
 
    if (images.length === 0) {
-      cardGrid.innerHTML = `<p>"${keyword}"에 대한 검색 결과가 없습니다.</p>`;
+      setState(cardGrid, "empty", `"${keyword}"에 대한 검색 결과가 없습니다.`);
       updateCount();
       return;
    }
@@ -53,17 +59,16 @@ function renderCards(images, keyword) {
 
       card.innerHTML = `
       <div class="card-thumb">
-         <img src="${item.webformatURL}" alt="${firstTag} 이미지" />
-         <a href="${item.pageURL}" class="origin-badge" target="_blank">원본보기</a>
+         <img src="${escapeHTML(item.webformatURL)}" alt="${escapeHTML(firstTag)} 이미지" />
+         <a href="${escapeHTML(item.pageURL)}" class="origin-badge" target="_blank" rel="noopener noreferrer">원본보기</a>
       </div>
       <div class="card-body">
-         <h2 class="card-keyword">${firstTag}</h2>
-         <p class="card-date">by ${item.user}</p>
+         <h2 class="card-keyword">${escapeHTML(firstTag)}</h2>
+         <p class="card-date">by ${escapeHTML(item.user)}</p>
          <button type="button" class="like-btn" data-id="${item.id}">♥</button>
       </div>
       `;
 
-      // 하트 버튼 클릭 -> 찜 상태
       const likeBtn = card.querySelector(".like-btn");
       likeBtn.addEventListener("click", () => {
          toggleLike(item.id, card);
@@ -99,7 +104,7 @@ function updateCount() {
 
 // 7. 검색 폼 제출
 searchForm.addEventListener("submit", (e) => {
-   e.preventDefault(); // 페이지 새로고침 방지
+   e.preventDefault();
    fetchImages(searchInput.value);
 });
 
@@ -112,7 +117,7 @@ tagList.addEventListener("click", (e) => {
    fetchImages(keyword);
 });
 
-// 9. '찜 모두 지우기' 버튼 
+// 9. '찜 모두 지우기' 버튼
 clearLikesBtn.addEventListener("click", () => {
    likedIds = [];
    localStorage.removeItem("plusone_likes");
@@ -123,5 +128,5 @@ clearLikesBtn.addEventListener("click", () => {
    updateCount();
 });
 
-// 10. 페이지 처음 열릴 때 '기본(예시) 키워드'로 실행
+// 10. 페이지 처음 열릴 때 기본 키워드로 실행
 fetchImages("밤하늘");
