@@ -6,7 +6,7 @@
 - 만든 사람 : 민윤희(nan041768-ui)
 - 사이트 주소 : https://nan041768-ui.github.io/web-final/
 - 저장소 주소 : https://github.com/nan041768-ui/web-final
-- Velog 글 : https://velog.io/@내아이디/...
+- Velog 글 : https://velog.io/@alsyhyhmm/261214Mon-web-final-발표
 
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
