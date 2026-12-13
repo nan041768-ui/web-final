@@ -5,7 +5,7 @@ const CONFIG = {
   SITE_NAME: "Movie Board",   // 공용 헤더의 서비스 이름
   MY_ID: "nan041768-ui",                   // 내 GitHub 아이디(소문자). 내 플러스원 메뉴가 pages/MY_ID/ 로 감
   PAGES: [
-    {id: "nazign", name: "날씨네(Nal-cine)"},
+    { id: "nazign", name: "날씨네(Nal-cine)"},
     { id: "imzero281", name: "옷씨" },
     { id: "030-4aud", name: "SNS 인증" },
     { id: "ktw6678", name: "스파이더맨 시네마 보드" },
