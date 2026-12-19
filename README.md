@@ -21,9 +21,8 @@
 ## 사용 API
 | API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
 |---|---|---|---|---|
-| TMDB | | https://api.themoviedb.org/3/search/movie?api_key=KEY&language=ko-KR&query=%EC%98%81%ED%99%94 | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
-| KOBIS | 영화진흥위원회 | https://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json?key=KEY&targetDt=YYYYMMDD | KOBIS_KEY | 박스오피스 순위, 등락 폭
- |
+| TMDB | The Movie Data Base | https://api.themoviedb.org/3/search/movie?api_key=KEY&language=ko-KR&query=%EC%98%81%ED%99%94 | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
+| KOBIS | 영화진흥위원회 | https://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json?key=KEY&targetDt=YYYYMMDD | KOBIS_KEY | 박스오피스 순위, 등락 폭|
 | PIXABAY | Pixabay | https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${encodeURIComponent(query)}&image_type=photo&lang=ko&per_page=18 |  PIXABAY_KEY | 내 플러스원 페이지 이미지, 검색 결과 이미지 |
 
 ## 기능 확인표
