@@ -45,4 +45,4 @@
 
 - `common.js` 공용 레이아웃(`#site-header`, `#site-footer`)과 공용 함수(`getKey`, `fetchJSON`, `setState`, `escapeHTML`) 연동 오류 점검
 - `style.css`의 pages/nan041768-ui/와 web-final/ 충돌 정리
-- `README.md` 초안 작성 도움
+- `README.md`초안 작성 도움
