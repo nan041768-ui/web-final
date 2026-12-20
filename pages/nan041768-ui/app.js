@@ -1,3 +1,4 @@
+
 // 1. HTML 요소 가져오기
 const searchForm = document.getElementById("searchForm");
 const searchInput = document.getElementById("searchInput");
@@ -5,15 +6,20 @@ const tagList = document.getElementById("tagList");
 const countText = document.getElementById("countText");
 const clearLikesBtn = document.getElementById("clearLikesBtn");
 const cardGrid = document.getElementById("cardGrid");
+const toggleLikesBtn = document.getElementById("toggleLikesBtn");
 
 // 2. 상태 관리 (현재 화면의 이미지 목록 & 찜한 이미지 ID 저장)
 let currentImages = [];
-let likedIds = JSON.parse(localStorage.getItem("plusone_likes")) || [];
+let isShowingLikes = false;
+const saved = JSON.parse(localStorage.getItem("plusone_likes")) || [];
+let likedItems = saved.filter((item) => item && typeof item === "object");
 
 // 3. Pixabay API로 이미지 불러오기 (common.js의 getKey, fetchJSON, setState 사용)
 async function fetchImages(keyword) {
    const query = keyword.trim();
    if (!query) return;
+   isShowingLikes = false;
+   updateToggleButton();
 
    const apiKey = getKey("PIXABAY_KEY");
    if (!apiKey) {
@@ -45,13 +51,15 @@ function renderCards(images, keyword) {
    cardGrid.innerHTML = "";
 
    if (images.length === 0) {
-      setState(cardGrid, "empty", `"${keyword}"에 대한 검색 결과가 없습니다.`);
+      ? "찜한 이미지가 아직 없습니다."
+      : `"${keyword}"에 대한 검색 결과가 없습니다.`;
+      setState(cardGrid, "empty", msg);
       updateCount();
       return;
    }
 
    images.forEach((item) => {
-      const isLiked = likedIds.includes(item.id);
+      Liked = likedItems.some((saved) => saved.id === item.id);
       const firstTag = item.tags ? item.tags.split(",")[0].trim() : keyword;
 
       const card = document.createElement("article");
@@ -71,7 +79,7 @@ function renderCards(images, keyword) {
 
       const likeBtn = card.querySelector(".like-btn");
       likeBtn.addEventListener("click", () => {
-         toggleLike(item.id, card);
+         toggleLike(item, card);
       });
 
       cardGrid.appendChild(card);
@@ -81,25 +89,27 @@ function renderCards(images, keyword) {
 }
 
 // 5. 찜하기 / 찜 해제 (localStorage에 저장)
-function toggleLike(id, cardElement) {
-   if (likedIds.includes(id)) {
-      likedIds = likedIds.filter((likedId) => likedId !== id);
+function toggleLike(item, cardElement) {
+   if (likedItems.includes(id)) {
+      likedItems = likedItems.filter((likedItem) => likedItem !== id);
       cardElement.classList.remove("liked");
    } else {
-      likedIds.push(id);
+      likedItems.push(id);
       cardElement.classList.add("liked");
    }
 
-   localStorage.setItem("plusone_likes", JSON.stringify(likedIds));
+   localStorage.setItem("plusone_likes", JSON.stringify(likedItems));
    updateCount();
 }
 
 // 6. 상단 개수 텍스트 업데이트 (이미지 N장, 찜 M장)
 function updateCount() {
-   const currentLikedCount = currentImages.filter((item) =>
-      likedIds.includes(item.id)
-   ).length;
-   countText.textContent = `이미지 ${currentImages.length}장, 찜 ${currentLikedCount}장`;
+   if (isShowingLikes){
+      countText.textContent = `찜 저장소 ${likedItems.length}장`;
+   } else {
+      countText.textContent = `이미지 ${currentImages.length}장, 전체 찜 ${likedItems.length}장`;
+   }
+
 }
 
 // 7. 검색 폼 제출
@@ -119,14 +129,20 @@ tagList.addEventListener("click", (e) => {
 
 // 9. '찜 모두 지우기' 버튼
 clearLikesBtn.addEventListener("click", () => {
-   likedIds = [];
+   likedItems = [];
    localStorage.removeItem("plusone_likes");
 
-   document.querySelectorAll(".card.liked").forEach((card) => {
-      card.classList.remove("liked");
-   });
-   updateCount();
+   if (isShowingLikes) {
+      renderCards(likedItems, "");
+   } else {
+      document.querySelectorAll(".card.liked").forEach((card) => {
+         card.classList.remove("liked");
+      });
+      updateCount();
+   }
 });
+
+
 
 // 10. 페이지 처음 열릴 때 기본 키워드로 실행
 fetchImages("밤하늘");

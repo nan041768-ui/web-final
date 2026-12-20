@@ -28,13 +28,13 @@
 ## 기능 확인표
 | 기능 | 상태(완성, 일부, 없음) | 시연 방법 |
 |---|---|---|
-| 1 TMDB 실시간 목록 | 완성 | 웹페이지 접속 |
-| 2 요청을 바꾸는 검색 | 완성 | 요청 별 정렬 변화 확인, 검색 기능 이상 여부 확인 |
-| 3 정렬 2가지 | 완성 | 웹페이지 접속 후 확인 |
-| 4 상세 두 번째 호출(목록에 없던 정보 2개) | 완성 | 장르, 상영시간 정보 표시 확인 |
-| 5 찜과 찜 모두 지우기 | 완성 | 직접 찜/모두 지우기 기능 시험 |
-| 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭 | 완성 | 접속 후 확인 |
-| 플러스원 페이지(키가 필요한 API) | 완성 | 제작 및  접속 확인 |
+| 1. TMDB 실시간 목록 | 완성 | 웹페이지 접속 |
+| 2. 요청을 바꾸는 검색 | 완성 | 요청 별 정렬 변화 확인, 검색 기능 이상 여부 확인 |
+| 3. 정렬 2가지 | 완성 | 웹페이지 접속 후 확인 |
+| 4. 상세 두 번째 호출(목록에 없던 정보 2개) | 완성 | 장르, 상영시간 정보 표시 확인 |
+| 5. 찜과 찜 모두 지우기 | 완성 | 직접 찜/모두 지우기 기능 시험 |
+| 6. KOBIS 박스오피스 + TMDB 영화 포스터 매칭 | 완성 | 접속 후 확인 |
+| 7. 플러스원 페이지(키가 필요한 API) | 완성 | 접속 확인 |
 | 도전 과제(했다면 이름) | | |
 
 ## 주고받은 페이지
@@ -47,7 +47,7 @@
 | hwakiki | https://github.com/hwakiki/web-final/pulls |
 | kimkisongasd7-droid | https://github.com/kimkisongasd7-droid/web-final/pulls |
 | imzero281 | https://github.com/imzero281/web-final/pulls?q=is%3Apr+state%3Aclosed |
-| binbin |  |
+| binbin-ai | https://github.com/binbin-ai/web-final/pull/4 |
 | iyun31013-crypto | https://github.com/iyun31013-crypto/web-final/pull/10 |
 
 ### 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
@@ -58,16 +58,17 @@
 | ktw6678 | 스파이더맨 시네마 보드 | https://github.com/nan041768-ui/web-final/pull/5 |
 | imzero281 | 옷씨 | https://github.com/nan041768-ui/web-final/pull/4 |
 | 030-4aud | SNS 인증 | https://github.com/nan041768-ui/web-final/pull/3 |
+| binbin-ai | 개봉일에 어떤 사건이? | https://github.com/nan041768-ui/web-final/pull/8 |
 | iyun31013-crypto | BOX:Best | https://github.com/nan041768-ui/web-final/pull/9 |
 
-## 첫 사용자 의견과 고친 것
-- 받은 의견 3줄
-  - 이미지에 간단한 메모나 해당 키워드를 함께 저장할 수 있는 기능 추가
-  - 과몰입 보드에서 다운받은 보드를 영화를 선택해 한 곳에 모아두어 남겨두는 기능 추가
-  - 
+## 사용자 의견과 고친 것
+- 받은 의견
+  1. 이미지에 간단한 메모나 해당 키워드를 함께 저장할 수 있는 기능 추가
+  2. 과몰입 보드에서 다운받은 보드를 영화를 선택해 한 곳에 모아두어 남겨두는 기능 추가
+  3. 
 - 고친 것 1개 :
 
-## 생성형 AI 사용 내역 (없으면 "없음")
+## 생성형 AI 사용 내역
 
 - ### 1. 영화 보드 정렬 오류 수정 (`sortBy` 함수 추가)
   - 날짜: 2026-12
@@ -97,9 +98,10 @@
   - 채택 여부: 채택
   - 관련 파일: `about.html`, `index.html`, `board.js`, `boxoffice.js`
 
-- ### 5. 내 플러스원 `README.md` 초안 작성
-  - 날짜: 2026-12-09
-  - 질문 요지: 비어 있던 플러스원 폴더의 `README.md` 초안 작성
-  - 답변 요약: '과몰입 보드' 페이지 주요 기능 요약, Pixabay API 연동 & `localStorage` 찜 저장 구조 정리한 문서 초안
+- ### 5. 내 플러스원 - 수정사항 피드백 기능 추가하는 방법 방법 질문
+  - 날짜: 2026-12-20
+  - 질문 요지: 찜 해둔 이미지들이 저장되는 저장소를 만드는 기능을 추가하기 위한 질문
+  - 답변 요약: 
   - 채택 여부: 채택
-  - 관련 파일: `pages/nan041768-ui/README.md`
+  - 관련 파일: `nan041768-ui/index.html`, `nan041768-ui/app.js`, `nan041768-ui/style.css`
+
