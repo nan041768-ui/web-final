@@ -48,6 +48,7 @@
 | kimkisongasd7-droid | https://github.com/kimkisongasd7-droid/web-final/pulls |
 | imzero281 | https://github.com/imzero281/web-final/pulls?q=is%3Apr+state%3Aclosed |
 | binbin |  |
+| iyun31013-crypto | https://github.com/iyun31013-crypto/web-final/pull/10 |
 
 ### 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
