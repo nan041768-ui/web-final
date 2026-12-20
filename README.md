@@ -58,7 +58,7 @@
 | ktw6678 | 스파이더맨 시네마 보드 | https://github.com/nan041768-ui/web-final/pull/5 |
 | imzero281 | 옷씨 | https://github.com/nan041768-ui/web-final/pull/4 |
 | 030-4aud | SNS 인증 | https://github.com/nan041768-ui/web-final/pull/3 |
-|  |  |  |
+| iyun31013-crypto | BOX:Best | https://github.com/nan041768-ui/web-final/pull/9 |
 
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄
