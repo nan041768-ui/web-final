@@ -120,6 +120,7 @@
    color: #657b6b;
 }
 
+/* 찜 모두 지우기 */
 .btn-clear {
    padding: 5px 13px;
    font-size: 0.75rem;
@@ -129,12 +130,28 @@
    border-radius: 4px;
    cursor: pointer;
 }
-
 .btn-clear:hover {
-   background-color: #f6f4f4;
+   background-color: #fbf2f2;
    border-color: #000000;
    color: #000000;
 }
+
+/* 찜 저장소 보기 */
+.btn-likes {
+   padding: 5px 13px;
+   font-size: 0.75rem;
+   color: #374151;
+   background-color: #f9fdf5;
+   border: 1.3px solid #547b6b;
+   border-radius: 4px;
+   cursor: pointer;
+}
+.btn-likes:hover {
+   background-color: #fbf2f2;
+   border-color: #000000;
+   color: #000000;
+}
+
 
 /* 카드 그리드 */
 .card-grid {
