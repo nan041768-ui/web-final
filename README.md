@@ -122,22 +122,21 @@
           - (2) renderCards() 함수 다시 호출
           - (3) 화면에 "찜한 사진 목록"(likedItems) / 방금 검색한 사진 목록(currentImages) 갈아 끼운다.
       
-      < 기존 함수에서 수정한 기능들... >
-      **1. toggleLide(item, cardElement) 찜 저장/해제**
-        - 이미지 번호만 저장/해제 방식 -> item 묶음 전체 저장/해제되도록
-      **2. renderCards (images, keyword) 카드 그리기**
-        - 찜한 사진인지 확인하는 경우: likedItems에서 찾도록 수정
-        - 찜 저장소에서 보여줄 이미지가 0장 = 문구 표시 ("찜한 이미지가 아직 없습니다.")
-      **3. fetchImages(keyword) 사진 검색**
-        - 찜 저장소 화면에서 검색어 입력/추천 태그 클릭하면 `false`로 됨 -> 해당 화면으로 전환
+      < 기존 함수에서 수정한 기능들... > <br>
+      **1. toggleLide(item, cardElement) 찜 저장/해제**<br>
+        - 이미지 번호만 저장/해제 방식 -> item 묶음 전체 저장/해제되도록<br>
+      **2. renderCards (images, keyword) 카드 그리기**<br>
+        - 찜한 사진인지 확인하는 경우: likedItems에서 찾도록 수정<br>
+        - 찜 저장소에서 보여줄 이미지가 0장 = 문구 표시 ("찜한 이미지가 아직 없습니다.")<br>
+      **3. fetchImages(keyword) 사진 검색**<br>
+        - 찜 저장소 화면에서 검색어 입력/추천 태그 클릭하면 `false`로 됨 -> 해당 화면으로 전환<br>
       **4. updateCount() 상단 개수 표시**
-        - 상황에 따라 전환
-        - `찜 저장소 화면` 상단 = "찜 저장소 n장"
-        - `검색 화면` = "이미지 n장, 전체 찜 n장"
-      **5. clearLikesBtn 클릭 동작 설정 (찜 모두 지우기)
-        - likedItems를 빈 목록으로 비움
+        - 상황에 따라 전환 <br>
+        - `찜 저장소 화면` 상단 = "찜 저장소 n장"<br>
+        - `검색 화면` = "이미지 n장, 전체 찜 n장"<br>
+      **5. clearLikesBtn 클릭 동작 설정 (찜 모두 지우기)<br>
+        - likedItems를 빈 목록으로 비움<br>
         - 찜 저장소 화면 보고있는 중인 경우: 빈 화면으로 새로고침 되도록 보완
-
   - 채택 여부: 채택
   - 관련 파일: `pages/nan041768-ui/index.html`, `pages/nan041768-ui/app.js`, `pages/nan041768-ui/style.css`
 
