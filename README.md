@@ -93,25 +93,51 @@
 
 - ### 4. HTML 마크업 오류 수정 & `board.js`·`boxoffice.js` 동작 점검 (전체적인 점검 & 오류 질문)
   - 날짜: 2026-12-09
-  - 질문 요지: `about.html`·`index.html` 오류 수정, `board.js`·`boxoffice.js` 예외 처리 점검과 박스오피스 출력이 안 되는 문제 해결
+  - **질문 요지:** `about.html`·`index.html` 오류 수정, `board.js`·`boxoffice.js` 예외 처리 점검과 박스오피스 출력이 안 되는 문제 해결
   - 답변 요약: `about.html`에서 깨진 Pixabay 링크, 닫히지 않은 `<li>` 태그, 플러스원 `localStorage` 고지 누락 수정, `index.html` 초기 텍스트 정리, `boxoffice.js`에서 `findPoster()` 예외 처리 보강, 문법 오류로 인해 박스오피스가 출력되지 않는 문제 해결
   - 채택 여부: 채택
   - 관련 파일: `about.html`, `index.html`, `board.js`, `boxoffice.js`
 
 - ### 5. 내 플러스원 - 찜 해둔 이미지를 저장해둘 수 있는 기능 추가하는 방법 
-  - 날짜: 2026-12-20 ~ 2026-12-21
-  - 질문 요지: 찜 해둔 이미지들을 모아볼 수 있는 `저장소`를 만드는 기능을 추가하기 위한 질문 (동료 comment 반영)
-  - 답변 요약
-    1. index.html : button 추가 ("찜 저장소 보기")
-    2. app.js : 데이터 저장 방식 & 화면 전환 기능
-      - 저장 방식, 상태변수 변경하기
+  - **날짜:** 2026-12-20 ~ 2026-12-21
+  - **질문 요지:** 찜 해둔 이미지들을 모아볼 수 있는 `저장소`를 만드는 기능을 추가하기 위한 질문 (동료 comment 수정사항 반영)
+  - **답변 요약**
+    **1. index.html:** button 추가 ("찜 저장소 보기")
+
+    **2. app.js** 데이터 저장 방식 & 화면 전환 기능
+      - **저장 방식 & 상태변수 변경하기**
         - likedIds -> likedItems 로 변경
-        = 이미지 고유 번호만 저장 -> 이미지 번호, 원본 링크, 작성자를 한 묶음으로 저장
-      - updateToggleButton() 함수 새로 추가
+        (= 이미지 고유 번호만 저장 -> 이미지 번호, 원본 링크, 작성자를 한 묶음으로 저장)
+      - **let isShowingLikes = false; 추가**
+        - 현재 화면이 `검색결과`인가, `찜 저장소`인가 기억해 두는 변수 
+        - flase = 검색화면, true = 찜 저장소 화면
+
+      < 새로 추가한 함수들... >
+      - **updateToggleButton() 함수 새로 추가**
         - 현재 스위치(isShowingLikes) 상태에 따라 버튼 글자/색 자동 변경됨
         - ("찜 저장소 보기" 클릭 -> "검색 결과로 돌아가기"로 변경됨)
-      - toggleLikesBtn.addEvevtListener("click", ...) 새로 추가
+      - **toggleLikesBtn.addEvevtListener("click", ...) 새로 추가**
         - "찜 저장소 보기" 버튼 클릭 시 실행됨
+          - (1) 스위치 상태 반대로 뒤집는다( false <-> true )
+          - (2) renderCards() 함수 다시 호출
+          - (3) 화면에 "찜한 사진 목록"(likedItems) / 방금 검색한 사진 목록(currentImages) 갈아 끼운다.
+      
+      < 기존 함수에서 수정한 기능들... >
+      **1. toggleLide(item, cardElement) 찜 저장/해제**
+        - 이미지 번호만 저장/해제 방식 -> item 묶음 전체 저장/해제되도록
+      **2. renderCards (images, keyword) 카드 그리기**
+        - 찜한 사진인지 확인하는 경우: likedItems에서 찾도록 수정
+        - 찜 저장소에서 보여줄 이미지가 0장 = 문구 표시 ("찜한 이미지가 아직 없습니다.")
+      **3. fetchImages(keyword) 사진 검색**
+        - 찜 저장소 화면에서 검색어 입력/추천 태그 클릭하면 `false`로 됨 -> 해당 화면으로 전환
+      **4. updateCount() 상단 개수 표시**
+        - 상황에 따라 전환
+        - `찜 저장소 화면` 상단 = "찜 저장소 n장"
+        - `검색 화면` = "이미지 n장, 전체 찜 n장"
+      **5. clearLikesBtn 클릭 동작 설정 (찜 모두 지우기)
+        - likedItems를 빈 목록으로 비움
+        - 찜 저장소 화면 보고있는 중인 경우: 빈 화면으로 새로고침 되도록 보완
+
   - 채택 여부: 채택
-  - 관련 파일: `nan041768-ui/index.html`, `nan041768-ui/app.js`, `nan041768-ui/style.css`
+  - 관련 파일: `pages/nan041768-ui/index.html`, `pages/nan041768-ui/app.js`, `pages/nan041768-ui/style.css`
 
