@@ -122,7 +122,7 @@
           - (2) renderCards() 함수 다시 호출
           - (3) 화면에 "찜한 사진 목록"(likedItems) / 방금 검색한 사진 목록(currentImages) 갈아 끼운다.
       
-      < 기존 함수에서 수정한 기능들... > <br><br>
+      < 기존 함수에서 수정한 기능들... > <br>
       **1. toggleLide(item, cardElement) 찜 저장/해제**<br>
         - 이미지 번호만 저장/해제 방식 -> item 묶음 전체 저장/해제되도록<br>
       **2. renderCards (images, keyword) 카드 그리기**<br>
